@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded files
+resumes/
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
