@@ -1,4 +1,6 @@
 from fastapi import FastAPI, UploadFile, File
+from services.parser import extract_text_from_pdf
+from services.skill_extractor import extract_skills
 import os
 import shutil
 
@@ -9,7 +11,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 @app.get("/")
 def root():
-    return {"backend is running"}
+    return {"message":"backend is running"}
 
 @app.post("/upload-resume/")
 async def upload_resume(file: UploadFile = File(...)):
@@ -21,7 +23,9 @@ async def upload_resume(file: UploadFile = File(...)):
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
+    extracted_text = extract_text_from_pdf(file_path)
+    skills = extract_skills(extracted_text)
     return {
         "filename": file.filename,
-        "status": "uploaded successfully"
+        "skills_found": skills
     }
