@@ -1,0 +1,20 @@
+SKILLS = [
+    "python",
+    "java",
+    "javascript",
+    "react",
+    "node",
+    "nodejs",
+    "express",
+    "fastapi",
+    "django",
+    "sql",
+    "mysql",
+    "postgresql",
+    "mongodb",
+    "html",
+    "css",
+    "git",
+    "docker",
+    "aws"
+]
